@@ -1,4 +1,4 @@
-![Resource](buildwithreact.com)
+!(Resource)[buildwithreact.com]
 
 ```JavaScript
 <div className="red"> Children Text </div>
