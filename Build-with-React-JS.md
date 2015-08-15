@@ -1,5 +1,8 @@
 ### [Resource](buildwithreact.com)
+## JSX
+* JSX is a preprocessor step that adds XML syntax to JavaScript. You can definitely use React without JSX but JSX makes React a lot more elegant.
 
+* You'll notice that React uses className instead of the traditional DOM class. From the docs, "Since JSX is JavaScript, identifiers such as class and for are discouraged as XML attribute names. Instead, React DOM components expect DOM property names like className and htmlFor, respectively."
 ```JavaScript
 <div className="red"> Children Text </div>
 <MyCounter count={3+5} />;
@@ -30,3 +33,5 @@ React.render(
   document.getElementById('impl')
 );
 ```
+
+## Components
