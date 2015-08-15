@@ -56,3 +56,22 @@ React.render(
 ```
 
 ***
+
+```JavaScript
+var VacancySign = React.createClass({
+  render: function() {
+  var text;
+  text = this.props.hasvacancy ? 'Vacancy' : 'No Vacancy';
+    return (
+      <div>{{text}}</div>
+    );
+  }
+});// Create your component here
+
+// Once you create your component, render your component and try both states.
+React.render(
+  <VacancySign hasvacancy={false} />,
+  document.body
+);
+```
+## Events
