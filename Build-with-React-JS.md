@@ -1,4 +1,4 @@
-!(Resource)[buildwithreact.com]
+### [Resource](buildwithreact.com)
 
 ```JavaScript
 <div className="red"> Children Text </div>
@@ -14,4 +14,19 @@ var gameScores = {
    <h1>Scores</h1>
    <Scoreboard className="results" scores={gameScores} />
 </DashboardUnit>;
+```
+
+***
+
+```JavaScript
+var ipsumText = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero.';
+
+React.render(
+  <div class="box">
+    <div><a href="#" className="button">Button</a></div>
+    {{ipsumText}}
+    
+  </div>,
+  document.getElementById('impl')
+);
 ```
