@@ -124,3 +124,7 @@ React.render(
   document.body
 );
 ```
+
+## State
+*  key difference between props and state is that state is internal and controlled by the component itself while props are external and controlled by whatever renders the component
+
