@@ -35,3 +35,24 @@ React.render(
 ```
 
 ## Components
+* Components have one requirement; they must implement render
+* When a component is rendered, it can access its "props" using this.props
+
+```JavaScript
+// Create a component named MessageComponent
+var MessageComponent = React.createClass({
+  render: function() {
+    return (
+      <div>this.props.message</div>
+    );
+  }
+});
+
+// Render an instance of MessageComponent into document.body
+React.render(
+  <MessageComponent message="Hello" />,
+  document.body
+);
+```
+
+***
