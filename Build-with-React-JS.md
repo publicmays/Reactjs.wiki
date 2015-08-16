@@ -220,3 +220,10 @@ React.render(
   document.body
 );
 ```
+
+## Under the Hood
+* React uses concept of virtual DOM
+* virtual DOM components as markers; they tell React what should be rendered
+* Declarative programming style - you modify a component's state and the component tree rerenders
+
+
