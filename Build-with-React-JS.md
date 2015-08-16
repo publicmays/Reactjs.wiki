@@ -226,4 +226,30 @@ React.render(
 * virtual DOM components as markers; they tell React what should be rendered
 * Declarative programming style - you modify a component's state and the component tree rerenders
 
+***
 
+## onChange
+```JavaScript
+var MyInput = React.createClass({
+  getInitialState: function() {
+    return {
+      value: "Helfewalo!"
+    };
+  },
+  
+  handleChange: function(evt) {
+    this.setState({
+      value: evt.target.value
+    });
+  },
+  
+  render: function() {
+    return <input value={this.state.value} onChange={this.handleChange} />;
+  }
+});
+
+React.render(
+  <MyInput />,
+  document.body
+);
+```
