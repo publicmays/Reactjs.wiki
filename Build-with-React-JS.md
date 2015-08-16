@@ -334,3 +334,38 @@ React.render(
   node
 );
 ```
+
+***
+
+## Children
+* If you look at the JSX transform, you'll find that XML children are appended as arguments to the React.createElement call. These extra arguments are passed to the component via this.props.children
+```JavaScript
+var ListComponent = React.createClass({
+  render: function() {
+    // Notice how we use the React.Children.map utility
+    // here instead of working with this.props.children directly.
+    // For the curious, add a debugger statement here
+    // and examine this.props.
+    var children = React.Children.map(
+      this.props.children,
+      function(child) {
+        return <li>{child}</li>;
+      }
+    );
+    return <ul>{children}</ul>;
+  }
+});
+
+var middleChildren = [
+  <strong key="2">Child 2</strong>,
+  <a href="#" key="3">Child 3</a>
+];
+
+React.render(
+  <ListComponent>
+    <span>Child 1</span>
+    {middleChildren}
+    <em>Child 4</em>
+  </ListComponent>
+, document.body);
+```
