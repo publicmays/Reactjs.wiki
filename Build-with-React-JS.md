@@ -384,3 +384,55 @@ React.createClass({
   }
 });
 ```
+
+```JavaScript
+function log(msg) {
+  document.getElementById('logoutput').innerHTML += msg + "\n";
+}
+
+function superExpensiveFunction(input) {
+  log('superExpensiveFunction');
+  return input;
+}
+
+var MyComponent = React.createClass({
+  getInitialState: function() {
+    return {
+      count: 0
+    }
+  },
+
+  shouldComponentUpdate: function(nextProps, nextState) {
+    log('shouldComponentUpdate');
+    return nextState.count !== this.state.count;
+  },
+  
+  onIncrementClick: function() {
+    this.setState({
+      count: this.state.count + 1
+    });
+  },
+  
+  onNoopClick: function() {
+    this.setState({
+      notusedstate: Math.random()
+    });
+  },
+
+  render: function() {
+    var output = superExpensiveFunction(this.state.count);
+    return (
+      <div>
+        <div>Count: {output}</div>
+        <div><button onClick={this.onIncrementClick}>Increment</button></div>
+        <div><button onClick={this.onNoopClick}>No-op</button></div>
+      </div>
+    );
+  }
+});
+
+React.render(
+  <MyComponent number={5} />,
+  document.getElementById('container')
+);
+```
