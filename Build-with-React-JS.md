@@ -128,3 +128,38 @@ React.render(
 ## State
 *  key difference between props and state is that state is internal and controlled by the component itself while props are external and controlled by whatever renders the component
 
+```JavaScript
+var CowClicker = React.createClass({
+  getInitialState: function() {
+    return {
+      clicks: 0
+    };
+  },
+
+  onCowClick: function(evt) {
+    this.setState({
+      clicks: this.state.clicks + 1
+    });
+  },
+
+  render: function() {
+    return (
+      <div>
+        <div>Clicks: {this.state.clicks}</div>
+        <img
+          src="http://s3.bypaulshen.com/buildwithreact/cow.png"
+          onClick={this.onCowClick}
+          className="cow"
+        />
+        <p>Click the cow</p>
+      </div>
+    );
+  }
+});
+
+React.render(
+  <CowClicker />,
+  document.body
+);
+```
+
