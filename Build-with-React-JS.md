@@ -317,3 +317,20 @@ React.render(
   document.body
 );
 ```
+## Component Children
+* children allow you to pass components as data to other components
+```JavaScript
+var MyDiv = React.createClass({
+  render: function() {
+    return <div>{this.props.children}</div>;
+  }
+});
+
+React.render(
+  <MyDiv>
+    <span>Hello</span>
+    <span>World</span>
+  </MyDiv>,
+  node
+);
+```
