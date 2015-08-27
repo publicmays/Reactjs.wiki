@@ -32,3 +32,44 @@ if(true)
 //here creating a new 'y' will not throw an error because no other 'y' is available in this scope(i.e., global scope)
 const y = 12;
 ```
+##### JavaScript Function Return Multiple Values
+```JS
+function function_name()
+{
+    return [1, 6, 7, 4, 8, 0]; //here we are storing variables in an array and returning the array
+}
+
+var q, w, e, r, t, y;
+
+//Here we are using ES6's array destructuring feature to assign the returned values to variables.
+//Here we are ignoring 2 and 4 array indexes
+[q, w, , r, , y] = function_name();
+
+alert(y);//y is 0
+```
+##### Default Function Arguments Values in JavaScript
+```JS
+var object = {x: 12, y: 67};
+
+//Here object's property names are matched with the global variables names for assigning.
+var {y, x, z} = object;
+
+alert(x); //x is 12
+
+x = 34;
+alert(x); //x is 34
+
+alert(object.x); //object.x is 12
+
+alert(z); //z is undefined
+```
+```JS
+//The default object will have equal sign instead of colon. Inside object will be as usual
+function function_name({x = 12, y = 13} = {})
+{
+    alert(x); //x is 12
+    alert(y); //y is 19
+}
+
+function_name({y: 19});
+```
