@@ -100,4 +100,95 @@ function function_two(a, b, ...args)
 function_two(1, 5, 7, 9);
 ```
 
+##### Python like Multiline Strings In JavaScript
+* Method 1
+```JS
+var string = "This is first line \n\
+This is second line \n\
+This is third line \n\
+";
+console.log(string);
+```
+* Method 2
+```JS
+var name = "narayan";
+var x = `
+My Name is ${name}.
+My Profession is web development.
+`;
+console.log(x);
+```
+> Many browsers don’t yet support ECMAScript 6 therefore the above example may not work.
+ECMAScript 6 template string also support string substitution feature as shown in the above example.
+
+##### ```class```
+```JS
+class Student
+{
+    //constructor of the class
+    constructor(name, age)
+    {
+        //"this" points to the current object
+        this.name = name;
+
+        this._age = age;
+    }
+
+    //member function
+    getName()
+    {
+        return this.name;
+    }
+
+    setName(name)
+    {
+        this.name = name;
+    }
+
+    //getters and setters make a function accessible like a variable. They are used as wrappers around other variables.
+    set age(value)
+    {
+        this._age = value;
+    }
+
+    get age()
+    {
+        return this._age;
+    }
+}
+
+//class person inherits student class
+class Person extends Student
+{
+    constructor(name, age, citizen)
+    {
+        //this points to the person class
+        this.citizen = citizen;
+
+        //call constructor of super class. "super" is an pointer to the super class object
+        super(name, age);
+    }
+
+    getCitizen()
+    {
+        return this.citizen;
+    }
+
+    //overriding
+    getName()
+    {
+        //we are calling the super class getName function
+        return super.getName();
+    }
+}
+
+//instance of student class
+var stud = new Student("Narayan", 21);
+
+//instance of person class
+var p = new Person("Narayan Prusty", 21, "India");
+
+stud.age = 12; //executes setter
+console.log(stud.age); //executes getter
+```
 > Further Resources [Github ECMAScript 6 Learning](https://github.com/ericdouglas/ES6-Learning)
