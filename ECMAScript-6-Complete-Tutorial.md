@@ -238,4 +238,102 @@ function Person(){
 var p = new Person();
 ```
 
+##### ```for of```
+```JS
+var array = [1, 3, 5, 7, 9];
+
+//'i' references to the values of the array indexes
+for(var i of array)
+{
+    console.log(i); //1, 3, 5, 7, 9
+}
+```
+* Iterating an Custom Collection Object using “for of”
+ * We need to implement Symbol.iterator property on an custom collection. Symbol.iterator returns a Iterator object i.e., a object with next() property. next() is invoked by for of until next() returns {value: undefined, done: true}. To continue looping and return an collection element next() has to return {value: element_value, done: false}.
+
+```JS
+var custom_collection = {
+    elements:  [1, 4, 6, 9],
+    size : 3,
+    pointer :0,
+    [Symbol.iterator]:  function(){
+        var e = this.elements;
+        var s = this.size;
+        var p = this.pointer;
+        return{
+            next: function() {
+                if(p > s)
+                {
+                    return { value: undefined, done: true };
+                }
+                else
+                {
+                    p++;
+                    return { value: e[p - 1], done: false };
+                }
+            },
+        };
+    }
+}
+
+for(var i of custom_collection)
+{
+    console.log(i); //1, 4, 6, 9
+}
+```
+
+##### ```yield``` & ```function*()```
+* make JS generators
+* JavaScript generators provide a new way for functions to return a collection and also a new way of looping(or iterating) through the elements of the returned collection
+* Internally JavaScript creates a object with Symbol.iterator property from the yielded values which is what for of construct needs for iterating a collection.
+* Old
+```JS
+function collection_name()
+{
+    return [1, 3, 5, 7];
+}
+
+var collection = collection_name();
+
+for(var iii = 0; iii < collection.length; iii++)
+{
+    console.log(collection[iii]);
+}
+```
+
+* New
+```JS
+function* collection_name()
+{
+    yield 1;
+    yield 3;
+    yield 5;
+    yield 7;
+}
+
+for(var iii  of collection_name())
+{
+    console.log(iii);
+}
+```
+
+##### ```0o``` literal
+* “0o” is a new way of creating a number using octal value in ES6. Earlier to ES6, JS developers had to use “0” in front of numbers to specify its a octal number.
+* JavaScript internally converts hexadecimal and octal numbers to decimal and then stores them as binary.
+```JS
+//Before ES6
+var a = 012;
+console.log(a); //10
+
+//ES6
+var b = 0o12;
+console.log(b); //10
+```
+
+##### ```0b``` literal
+* “0b” lets you create a number using binary of the number directly
+```JS
+var a = 0b11011101;
+console.log(a); //221
+```
 > Further Resources [Github ECMAScript 6 Learning](https://github.com/ericdouglas/ES6-Learning)
