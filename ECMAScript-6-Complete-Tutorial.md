@@ -191,4 +191,51 @@ var p = new Person("Narayan Prusty", 21, "India");
 stud.age = 12; //executes setter
 console.log(stud.age); //executes getter
 ```
+
+##### ```=>``` Function
+```JS
+//sum is the function name
+//x and y are function parameters
+var sum = (x, y) => x + y;
+
+console.log(sum(2, 900)); //902
+```
+
+```JS
+var sum = (x, y) => {
+    x = x + 10;
+    y = y + 10;
+    return x + y;
+}
+
+console.log(sum(10, 10)); //40
+```
+
+```JS
+function sum(p, q)
+{
+    console.log(p() + q()); //87
+}
+
+sum(a => 20 + 10, b => 1 + 56); //here we are passing two function objects
+```
+
+```JS
+window.age = 12;
+
+function Person(){
+  this.age = 34;
+
+  setTimeout(() => {
+    console.log(this.age); //34
+  }, 1000);
+
+  setTimeout(function(){
+    console.log(this.age); //12
+  }, 1000);  
+}
+
+var p = new Person();
+```
+
 > Further Resources [Github ECMAScript 6 Learning](https://github.com/ericdouglas/ES6-Learning)
