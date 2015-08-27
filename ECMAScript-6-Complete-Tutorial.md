@@ -550,4 +550,35 @@ function error(e)
 
 promise.then(success, error);
 ```
+
+##### ```catch```
+```JS
+/*
+Output:
+
+Exception  
+*/
+ 
+var promise = new Promise(function(resolve, reject){
+    throw "Exception";
+    resolve();
+});
+
+function success()
+{
+    console.log("Successful");
+}
+ 
+function error(e)
+{
+    console.log(e);
+}
+
+function catched(e)
+{
+    console.log(e);
+}
+
+promise.then(success, error).catch(catched);
+```
 > Further Resources [Github ECMAScript 6 Learning](https://github.com/ericdouglas/ES6-Learning)
