@@ -73,3 +73,31 @@ function function_name({x = 12, y = 13} = {})
 
 function_name({y: 19});
 ```
+##### JavaScript "..." Operator
+* AKA "spread" operator
+* applied on an array it expands the array into multiple variables in syntax wise. And when its applied to an function argument it makes the function argument behave like array of arguments
+* spread operator to take indefinite number of arguments
+```JS
+//args variable is an array holding the passed function arguments
+function function_one(...args)
+{  
+    console.log(args);
+    console.log(args.length);
+}
+
+function_one(1, 4);
+function_one(1, 4, 7);
+function_one(1, 4, 7, 0);
+
+
+function function_two(a, b, ...args)
+{
+    console.log(args);
+    console.log(args.length);
+}
+
+//"args" holds only 7 and 9
+function_two(1, 5, 7, 9);
+```
+
+> Further Resources [Github ECMAScript 6 Learning](https://github.com/ericdouglas/ES6-Learning)
