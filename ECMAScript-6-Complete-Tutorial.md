@@ -512,4 +512,42 @@ map.clear();
 
 weakmap.clear(); //but this works
 ```
+
+##### ```then```
+* property of JavaScript “Promise” object. JavaScript “Promise” object lets you execute/call a function asynchronously. Promises were introduced in ECMAScript 6.
+* There are many ways to call a JavaScript function asynchronously. But there was no predefined way of doing it. Many use setTimeout() to execute a function asynchronously. Here is code example on how to execute a function asynchronously using setTimeout()
+
+* Old
+```JS
+function y1()
+{
+    console.log("Callback fired");
+}
+
+setTimeout(y1, 0);
+```
+
+* New
+```JS
+function y1(resolve, reject)
+{
+  console.log("Callback fired");
+  resolve();
+}  
+
+//y1 is referenced by "then" property and is executed asynchronously.
+var promise = new Promise(y1);
+
+function success()
+{
+    console.log("Successful");
+}
+ 
+function error(e)
+{
+    console.log(e);
+}
+
+promise.then(success, error);
+```
 > Further Resources [Github ECMAScript 6 Learning](https://github.com/ericdouglas/ES6-Learning)
