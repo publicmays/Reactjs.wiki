@@ -6,4 +6,4 @@
 ### ToDo
 
 1. [React Fundamental Videos](https://egghead.io/series/react-fundamentals)
-1. [https://facebook.github.io/react/docs/displaying-data.html](https://facebook.github.io/react/docs/displaying-data.html)
+1. [Official Documentation](https://facebook.github.io/react/docs/displaying-data.html)
