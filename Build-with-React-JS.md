@@ -12,7 +12,7 @@ var gameScores = {
    player1: 2,
    player2: 5
 };
-
+```
 ***
 
 ## Controlled Input
