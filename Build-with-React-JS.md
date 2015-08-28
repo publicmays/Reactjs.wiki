@@ -16,7 +16,7 @@ var gameScores = {
 ***
 
 ## Controlled Input
-```JavaScript
+```JS
 var ControlledInput = React.createClass({
   getInitialState: function() {
     return {
