@@ -2,6 +2,7 @@
 
 1. [[Build with React JS]]
 1. [[ECMAScript 6 Complete Tutorial]]
+1. [Cartoon guide to FLUX](https://code-cartoons.com/a-cartoon-guide-to-flux-6157355ab207)
 
 ### ToDo
 
