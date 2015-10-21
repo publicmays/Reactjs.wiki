@@ -3,7 +3,7 @@
 1. [[Build with React JS]]
 1. [[ECMAScript 6 Complete Tutorial]]
 1. [Cartoon guide to FLUX](https://code-cartoons.com/a-cartoon-guide-to-flux-6157355ab207)
-1. [React Native Meetup 10.21.15]
+1. [[React Native Meetup 10.21.15]]
 ### ToDo
 
 1. [React Fundamental Videos](https://egghead.io/series/react-fundamentals)
